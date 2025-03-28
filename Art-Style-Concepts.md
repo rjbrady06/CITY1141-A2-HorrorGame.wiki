@@ -12,13 +12,5 @@ With Silent Hill 2, I loved the combat system and how fluid the movements were w
 
 ## The Last of Us Part 1(2023) ##
 ![image](https://github.com/user-attachments/assets/c79fd5d5-81bb-439f-8b54-4a9e6a48a5f4)
+The Last of Us Part 1 is one of the most beautiful games ever created in my opinion with realistic graphics that will look close to reality, beautiful lighting that matches the tone of the game and also the situation that the characters may be in and they created a world that looked and felt like a living hell. The lighting makes the world look beautiful, but once you put yourself in the characters shoes, you quickly start to realise that this world is not all that pretty and there are a lot of secrets behind the rubble that you can uncover. I will try and create a world that is not similar but has some similarities within it to create my own apocalyptic world.
 
-
-## Days Gone(2019) ##
-![image](https://github.com/user-attachments/assets/c8b9ec17-3471-47b6-b240-203699f30b0e)
-
-## Metro Exodus Enhanced Edition(2019) ## 
-![image](https://github.com/user-attachments/assets/d4ce261c-d477-4206-8b5b-a6d4b52380af)
-
-## S.T.A.L.K.E.R 2: Heart of Chornobyl(2024) ##
-![image](https://github.com/user-attachments/assets/5779fd09-67aa-4f1d-ac4b-6f0e8aeb3211)
