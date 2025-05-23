@@ -24,6 +24,8 @@ public class MainMenu : MonoBehaviour
 
 }
 
+This chunk of code is for the main menu. This controls what happens when you press a button; for instance, when you press the play button, it will open the next active scene in the build index, which would be the main game. It would also unfreeze the game and make sure that you are able to actually load into the game without it freezing. The Quit variable is basically exiting out the application when the quit button is pressed. I had to attach the script to different events and had to make sure that the settings used were on the correct button.
+
 ## Pause Menu ##
 
 using System.Collections;
@@ -85,6 +87,8 @@ public class PauseMenu : MonoBehaviour
     }
 }
 
+This is the pause menu code. It is pretty simple and does not need a lot of explaining, but what it does is that it gets a gameObject called "pauseMenu" (you attach the pause menu to this in the inspector once you have completed the code) and then makes sure that it is false and is not active once the game starts. The next thing it does is look for an input, which is the "P" key, and it freezes the game once the key is pressed. It will then unlock your cursor as well and makes sure that you can see your cursor when navigating the pause menu. One of the buttons is called "Resume" and once it is pressed, it will unfreeze the game and lock your cursor back where it needs to be and hide it from the game, so that you can have that smooth transition into gameplay. If you press the main menu button, then it will load the main menu from the build index and set isPaused to false, so that you will be able to press play on the main menu screen and be able to actually play the game
+
 
 
 ## Options Menu ##
@@ -145,6 +149,7 @@ public class OptionsMenu : MonoBehaviour
     }
 }
 
+There is a lot to unpack here, so I am going to try and make it as short as possible. This code basically makes sure that you are able to attach the right buttons, dropdowns and toggles to the right part in the inspector and makes it so that once you change a setting in the options menu using said buttons, it will change it according to what setting you have changed. For instance, if you want to change the fullscreen mode to off, IsFullscreen will be activated and the screen resolution will be set to the resolution of whatever the selected resolution is.
 
 ## Health Bar ##
 
@@ -206,6 +211,8 @@ public class HealthBar : MonoBehaviour
     
 }
 
+This is a simple health bar and what happens is that when you press the H key, the main image for the health will go down with another image following in suit, showing the player that they are currently taking damage and also how much health is being taken away from them. I tried to make it so that the health will regenerate and have a blue line instead showing that the player is healing, but that proved difficult so I left it to how it was and kept the regeneration part of the code.
+
 ## HUD Manager ##
 
 using System.Collections;
@@ -246,6 +253,8 @@ public class HUDManager : MonoBehaviour
         }
     }
 }
+
+This HUD manager does what the name says. It manages the HUD. Specifically the canvas' for the main menu and making sure that when the game starts, the main menu will appear and then disappear when it needs to.
 
 
 # Player #
@@ -579,6 +588,8 @@ public class PlayerMovement : MonoBehaviour
     }
 }
 
+I am not going to fully explain this code, but I will explain the key parts that you need to know. The main parts that you need to know are the key pressing, so when a key is pressed, the player will move a certain direction depending on which key is pressed, they will crouch or they will sprint if they are moving. If they are not moving, then obviously they will not be sprinting and will instead be standing still not doing anything. They are also able to jump which was difficult to get done at first and I ran into some complications, but I was able to get it working somewhat properly. However, the player still has a floaty feel to them and does not have enough weight to be realistic. There is also stuff on here for slope movement, so when you are on a slope, you will slide down it and be able to keep momentum, but this also proved difficult because you are able to run up it fully without sliding back down at a certain point. This is because the gravity gets shut off which makes the player weightless and in doing so, allows them to float up the slope.
+
 ## Dashing ##
 
 using System.Collections;
@@ -729,6 +740,8 @@ public class Dashing : MonoBehaviour
 }
 
 
+This is the code for dashing. This basically gets the direction of the player and increases their speed by double in a quick succession so that they are able to dash in any direction that they want to. I had a massive problem with this because it would not actually make the player dash and still does not work to this day, but I tried everything and still no luck with it. 
+
 ## Camera ##
 
 ### Player Camera ###
@@ -775,6 +788,8 @@ public class PlayerCam : MonoBehaviour
     }
 }
 
+This camera code gets the players inputs and makes it so that when they move the mouse, the player can look around the map and be able to see to a certain degree. I made it so that the player is not able to see past 90 degrees up and down because that would have made the camera a 360 degree camera and allowed the player to look everywhere including diagonally.
+
 
 ### Move Camera ###
 
@@ -791,6 +806,8 @@ public class MoveCamera : MonoBehaviour
         transform.position = cameraPosition.position;
     }
 }
+
+This moves the camera with the player
 
 ## Projectile ##
 
@@ -828,6 +845,8 @@ public class ProjectileAddon : MonoBehaviour
         transform.SetParent(collision.transform);
     }
 }
+
+This is getting the rigidbody from the projectile I made for attacking and is making it so that when the ball touches a surface, it will stick to them like throwing a throwing knife at an enemy.
 
 
 ## Throwing ##
@@ -905,6 +924,8 @@ public class ThrowingTutorial : MonoBehaviour
     }
 }
 
+This allows the player to "throw" the projectile at enemies and adds force and upwards force just in case if I wanted to make grenades or wanted to add heavy objects you can throw. It also checks to make sure that you are ready to throw after the cooldown happens and once you have shot a certain amount of projectiles, it will stop you from being able to throw anymore.
+
 # Enemy #
 ## State ##
 
@@ -927,6 +948,8 @@ public abstract class State : MonoBehaviour
 
     public abstract void StateStarted();
 }
+
+This creates an owning manager and allows for the abstract void variables to be used in other lines of code without the need to constantly type out the same line of code over and over again.
 
 ## State Manager ##
 
@@ -1027,6 +1050,8 @@ public class StateManager : MonoBehaviour
     
 }
 
+This manages all the states and makes sure that they change state smoothly. It also makes sure that the enemy AI can start a new state as well as run the state that it is currently in. I also added a raycast so that when the player is out of sight, the enemy will stop chasing and instead patrol back to its set waypoints
+
 ## Chase State ##
 
 using System.Collections;
@@ -1050,6 +1075,8 @@ public class ChaseState : State
         }
     }
 }
+
+The chase state was really easy to do and took me and rhys little to no time to do. This allows the enemy AI to get the players position when they are in range and follow them until they get out of the set range.
 
 
 ## Patrol State ##
@@ -1102,5 +1129,7 @@ public class PatrolState : State
         delayed = false;
     }
 }
+
+I created some waypoints and made it so that the enemy will move between these waypoints constantly; stopping at each one for a second and moving onto the next until they get interupted by the player. 
 
 
