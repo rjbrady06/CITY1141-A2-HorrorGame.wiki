@@ -1,1 +1,2 @@
-Gantt chart
+![image](https://github.com/user-attachments/assets/1cb786f4-178e-4316-845d-150ef0cb4495)
+I changed my gantt chart from my last project and decided that I am going to work on my GDD and my project on mondays and wednesdays. I took some time off of my job and wanted to only work weekends, so that I am able to get my work done quicker and also get my work to a good standard. 
